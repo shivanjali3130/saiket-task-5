@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Organize. Execute. Succeed.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="app-header">
+            <h1 class="app-title">
+                <i class="fa-solid fa-list-check"></i> TASKFLOW
+            </h1>
+            <p class="app-subtitle">Organize-Execute-Succeed 🎯</p>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fa-solid fa-bars-progress"></i>
+            </div>
+            <div class="stat-value" id="totalTasks">0</div>
+            <div class="stat-label">Total Tasks</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="stat-value" id="completedTasks">0</div>
+            <div class="stat-label">Completed</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+            </div>
+            <div class="stat-value" id="pendingTasks">0</div>
+            <div class="stat-label">Pending</div>
+        </div>
+    </div>
+
+    <div class="main-card">
+        <div class="input-section">
+            <div class="input-group">
+                <input
+                    type="text"
+                    class="task-input"
+                    id="taskInput"
+                    placeholder="What's on your mind today?"
+                    autocomplete="off"
+                >
+                <button class="btn btn-primary" onclick="addTask()">
+                    <i class="fas fa-plus"></i>
+                    <span>Add</span>
+                </button>   
+            </div>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="tab-btn active" onclick="fliterTasks('all')">
+                <i class="fas fa-border-all"></i> All Tasks
+            </button>
+            <button class="tab-btn" onclick="fliterTasks('pending')">
+                <i class="fas fa-spinner"></i> Pending
+            </button>
+            <button class="tab-btn" onclick="fliterTasks('completed')">
+                <i class="fas fa-check double"></i> Completed
+            </button>
+        </div>
+
+        <div class="task-container" id="tasksList">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div class="empty-title">No taskd yet</div>
+                <div class="empty-text">Create your first task to get started</div>
+            </div>
+        </div>
+
+        <div class="app-footer">
+            <div class="footer-info">
+                <i class="fas fa-lightbulb"></i>
+                <span>Tip: Click chechbox to mark as completed</span>
+            </div>
+            <button class="btn-clear" onclick="clearCompleted()">
+                <i class="fas fa-trash-all"></i>
+                Clear Completed
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
